@@ -70,9 +70,15 @@ def test_wrap_caption_keeps_a_single_overlong_word_intact() -> None:
 def test_fit_caption_fits_150_characters_on_a_400_square() -> None:
     fitted = fit_caption(CAPTION_150, 400, 400, font_for_size)
 
+    assert len(CAPTION_150) == 150
     assert len(fitted.lines) * fitted.line_height <= max_block_height(400)
     assert " ".join(fitted.lines) == normalize_caption(CAPTION_150)
-    assert minimum_font_size(400) <= fitted.font_size <= initial_font_size(400)
+    assert fitted.font_size < initial_font_size(400)
+    assert minimum_font_size(400) <= fitted.font_size
+    font = font_for_size(fitted.font_size)
+    assert all(
+        line_width(line, font, fitted.outline) <= max_line_width(400) for line in fitted.lines
+    )
 
 
 def test_fit_caption_raises_for_a_single_word_wider_than_the_line() -> None:
@@ -84,3 +90,11 @@ def test_fit_caption_starts_at_the_initial_size_when_the_caption_fits() -> None:
     fitted = fit_caption("hi", 400, 400, font_for_size)
 
     assert fitted.font_size == initial_font_size(400)
+
+
+def test_top_and_bottom_are_fitted_independently() -> None:
+    top = fit_caption("hi", 400, 400, font_for_size)
+    bottom = fit_caption(CAPTION_150, 400, 400, font_for_size)
+
+    assert top.font_size == initial_font_size(400)
+    assert bottom.font_size < initial_font_size(400)

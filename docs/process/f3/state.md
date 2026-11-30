@@ -26,3 +26,14 @@ Entscheidungen:
 - Testbilder werden in Tests per Pillow erzeugt; keine neuen Binaerdateien.
 Offen/Risiken: Zeilenhoehe ist eine Font-Metrik-Naeherung (ascent+descent+Strich); Pixel-Tests nutzen Toleranz. Sehr kleine Bilder (unter ca. 4 Zeilenhoehen) liefern fuer jede Caption 422, weil die Mindestschrift 14 px nicht unter das h//4-Blocklimit passt — direkte Folge der AC, nicht F3-Scope-Erweiterung.
 Naechster Schritt: Review.
+
+## 2026-11-30T12:15:38+01:00 — Implementer, Self-Check-Fix
+Branch: feat/f3-long-captions
+Geaendert: README.md, AGENTS.md, tests/test_fitting.py, tests/test_rendering.py, docs/process/f3/state.md
+Tests: `uv run pytest` 26 passed; `uv run pytest e2e` 4 passed; `uv run ruff check .` sauber; `uv run ruff format --check .` sauber; `uv run pyright` 0 errors.
+Entscheidungen:
+- README beschreibt jetzt Wrap auf 90 %, Startgroesse 1/10, Shrink bis max(14,h//30), unabhaengige Top/Bottom-Fits und 422 `caption_too_long`; AGENTS-Tabelle nennt Wrap und Grenzwerte.
+- Test fuer 150 Zeichen prueft zusaetzlich die exakte Laenge, dass tatsaechlich verkleinert wird und dass jede Zeile inkl. Strich im 90%-Limit liegt.
+- Neuer Unit-Test belegt: kurze Top-Caption bleibt bei Startgroesse, lange Bottom-Caption wird kleiner. Rendering-Test prueft obere/untere Baender und die unveraenderte Mitte (kein Overlap).
+Offen/Risiken: unveraendert gegenueber Runde 1; keine Produktionsaenderung in diesem Fix.
+Naechster Schritt: Review.

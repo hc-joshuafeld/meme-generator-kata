@@ -45,6 +45,22 @@ def test_long_caption_wraps_and_stays_inside_the_top_block() -> None:
     assert bottom <= source.height // 10 + source.height // 4 + 5
 
 
+def test_top_and_bottom_stay_in_separate_bands() -> None:
+    source = Image.new("RGB", (400, 400), "black")
+    meme = render_caption(source, "hi", CAPTION_150)
+    diff = ImageChops.difference(source, meme)
+    bbox = diff.getbbox()
+    assert bbox is not None
+
+    assert diff.crop((0, 0, source.width, source.height // 2)).getbbox() is not None
+    assert diff.crop((0, source.height // 2, source.width, source.height)).getbbox() is not None
+    assert bbox[1] >= source.height // 10 - 2
+    assert bbox[3] <= source.height * 9 // 10 + 2
+    middle_top = source.height // 10 + source.height // 4 + 1
+    middle_bottom = source.height * 9 // 10 - source.height // 4 - 1
+    assert diff.crop((0, middle_top, source.width, middle_bottom)).getbbox() is None
+
+
 def test_single_words_are_never_cropped() -> None:
     source = Image.new("RGB", (400, 400), "black")
 
