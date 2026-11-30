@@ -1,0 +1,7 @@
+{
+  "status": 422,
+  "body": {
+    "error": "caption_too_long",
+    "message": "The top caption is too long to fit on this image. Shorten it or use a larger image."
+  }
+}

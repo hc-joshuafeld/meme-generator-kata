@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>F3 Agentic Workflow v1</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f6f7fb; }
+  svg { display: block; }
+  text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1480" fill="#f6f7fb"/>
+
+  <!-- Header -->
+  <text x="80" y="66" font-size="14" font-weight="700" fill="#2563eb" letter-spacing="2.2">AGENTIC CODING · PROZESS v1</text>
+  <text x="80" y="116" font-size="42" font-weight="800" fill="#0f172a">F3 Lange Captions — vom Ticket zum gemergten PR</text>
+  <text x="80" y="154" font-size="19" fill="#475569">Ein Branch · drei Agentenrollen · ein menschliches Merge-Gate · zwei begrenzte Fix-Schleifen</text>
+  <line x1="80" y1="180" x2="1520" y2="180" stroke="#dbe1ea" stroke-width="1.5"/>
+
+  <!-- Human goal -->
+  <rect x="260" y="200" width="800" height="48" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="660" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#065f46">Mensch: Ziel = F3 (Prio 1) · Ticket umsetzen, PR erstellen, Merge freigeben</text>
+
+  <!-- Down arrows -->
+  <line x1="660" y1="248" x2="660" y2="276" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="376" x2="660" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="500" x2="660" y2="524" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="624" x2="660" y2="648" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="748" x2="660" y2="772" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="660" y1="872" x2="660" y2="896" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="660" y1="996" x2="660" y2="1020" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="660" y1="1120" x2="660" y2="1144" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="1244" x2="660" y2="1268" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Loop rails -->
+  <path d="M 260 1196 H 110 V 560 H 256" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+  <path d="M 260 948 H 150 V 576 H 256" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-amber)"/>
+  <path d="M 260 824 H 190 V 592 H 256" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-red)"/>
+
+  <text x="98" y="850" transform="rotate(-90 98 850)" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">Fix-Kommentar · gleicher Branch</text>
+  <text x="138" y="850" transform="rotate(-90 138 850)" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">CHANGES · max. 2 Runden</text>
+  <text x="178" y="850" transform="rotate(-90 178 850)" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">rot</text>
+
+  <!-- Cards -->
+  <!-- 0 Preflight -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="280" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="292" width="6" height="72" rx="3" fill="#475569"/>
+  <circle cx="312" cy="328" r="22" fill="#e2e8f0"/>
+  <text x="312" y="335" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">0</text>
+  <text x="352" y="320" font-size="23" font-weight="800" fill="#0f172a">Preflight</text>
+  <text x="352" y="349" font-size="16" fill="#475569">Fork · uv sync · Baseline · Branch · Gate G1</text>
+  <rect x="930" y="310" width="110" height="28" rx="14" fill="#f1f5f9"/>
+  <text x="985" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Orchestrator</text>
+
+  <!-- 1 Context Pack -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="404" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="416" width="6" height="72" rx="3" fill="#475569"/>
+  <circle cx="312" cy="452" r="22" fill="#e2e8f0"/>
+  <text x="312" y="459" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">1</text>
+  <text x="352" y="444" font-size="23" font-weight="800" fill="#0f172a">Context Pack</text>
+  <text x="352" y="473" font-size="16" fill="#475569">issue.md · context.md · state.md (kein Chat-Wissen)</text>
+  <rect x="930" y="434" width="110" height="28" rx="14" fill="#f1f5f9"/>
+  <text x="985" y="453" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Orchestrator</text>
+
+  <!-- 2 Red -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="528" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="540" width="6" height="72" rx="3" fill="#2563eb"/>
+  <circle cx="312" cy="576" r="22" fill="#dbeafe"/>
+  <text x="312" y="583" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">2</text>
+  <text x="352" y="568" font-size="23" font-weight="800" fill="#0f172a">Red</text>
+  <text x="352" y="597" font-size="16" fill="#475569">AC-Tests zuerst, Fehlschlag belegen</text>
+  <rect x="930" y="558" width="110" height="28" rx="14" fill="#dbeafe"/>
+  <text x="985" y="577" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Implementer</text>
+
+  <!-- 3 Green -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="652" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="664" width="6" height="72" rx="3" fill="#2563eb"/>
+  <circle cx="312" cy="700" r="22" fill="#dbeafe"/>
+  <text x="312" y="707" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">3</text>
+  <text x="352" y="692" font-size="23" font-weight="800" fill="#0f172a">Green</text>
+  <text x="352" y="721" font-size="16" fill="#475569">Wrap 90 % · Shrink 1/30 · 422 statt Abschneiden</text>
+  <rect x="930" y="682" width="110" height="28" rx="14" fill="#dbeafe"/>
+  <text x="985" y="701" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Implementer</text>
+
+  <!-- 4 Self-Check -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="776" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="788" width="6" height="72" rx="3" fill="#2563eb"/>
+  <circle cx="312" cy="824" r="22" fill="#dbeafe"/>
+  <text x="312" y="831" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">4</text>
+  <text x="352" y="816" font-size="23" font-weight="800" fill="#0f172a">Self-Check</text>
+  <text x="352" y="845" font-size="16" fill="#475569">pytest · e2e · ruff · pyright · Gate G2</text>
+  <rect x="930" y="806" width="110" height="28" rx="14" fill="#dbeafe"/>
+  <text x="985" y="825" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Implementer</text>
+
+  <!-- 5 Review -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="900" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="912" width="6" height="72" rx="3" fill="#7c3aed"/>
+  <circle cx="312" cy="948" r="22" fill="#ede9fe"/>
+  <text x="312" y="955" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">5</text>
+  <text x="352" y="940" font-size="23" font-weight="800" fill="#0f172a">Review</text>
+  <text x="352" y="969" font-size="16" fill="#475569">Spec + Standards · read-only · Gate G3</text>
+  <rect x="930" y="930" width="110" height="28" rx="14" fill="#ede9fe"/>
+  <text x="985" y="949" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">Reviewer</text>
+
+  <!-- 6 PR -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="1024" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="1036" width="6" height="72" rx="3" fill="#ea580c"/>
+  <circle cx="312" cy="1072" r="22" fill="#ffedd5"/>
+  <text x="312" y="1079" text-anchor="middle" font-size="18" font-weight="800" fill="#c2410c">6</text>
+  <text x="352" y="1064" font-size="23" font-weight="800" fill="#0f172a">PR</text>
+  <text x="352" y="1093" font-size="16" fill="#475569">commit · push · PR anlegen/aktualisieren</text>
+  <rect x="930" y="1054" width="110" height="28" rx="14" fill="#ffedd5"/>
+  <text x="985" y="1073" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">Git-Workflow</text>
+
+  <!-- 7 Human Gate -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="1148" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="1160" width="6" height="72" rx="3" fill="#059669"/>
+  <circle cx="312" cy="1196" r="22" fill="#d1fae5"/>
+  <text x="312" y="1203" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">7</text>
+  <text x="352" y="1188" font-size="23" font-weight="800" fill="#0f172a">Human Gate</text>
+  <text x="352" y="1217" font-size="16" fill="#475569">Approve oder Fix-Kommentar · Gate G4</text>
+  <rect x="930" y="1178" width="110" height="28" rx="14" fill="#d1fae5"/>
+  <text x="985" y="1197" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Mensch</text>
+
+  <!-- 8 Merge -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="1272" width="800" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="260" y="1284" width="6" height="72" rx="3" fill="#059669"/>
+  <circle cx="312" cy="1320" r="22" fill="#d1fae5"/>
+  <text x="312" y="1327" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">8</text>
+  <text x="352" y="1312" font-size="23" font-weight="800" fill="#0f172a">Merge + Abschluss</text>
+  <text x="352" y="1341" font-size="16" fill="#475569">Fork-main · Bericht · Workflow-Bild · Gate G5</text>
+  <rect x="930" y="1302" width="110" height="28" rx="14" fill="#d1fae5"/>
+  <text x="985" y="1321" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Mensch</text>
+
+  <!-- Sidebar: Context -->
+  <rect x="1120" y="280" width="400" height="290" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="1144" y="316" font-size="18" font-weight="800" fill="#0f172a">Kontext-Kapsel</text>
+  <text x="1144" y="348" font-size="14" fill="#475569">Jeder Agent startet mit frischem Kontext.</text>
+  <text x="1144" y="372" font-size="14" fill="#475569">Liest in dieser Reihenfolge:</text>
+  <text x="1144" y="400" font-size="14" fill="#1e293b" class="mono">AGENTS.md</text>
+  <text x="1144" y="422" font-size="14" fill="#1e293b" class="mono">docs/process/f3/issue.md</text>
+  <text x="1144" y="444" font-size="14" fill="#1e293b" class="mono">docs/process/f3/context.md</text>
+  <text x="1144" y="466" font-size="14" fill="#1e293b" class="mono">docs/process/f3/state.md</text>
+  <text x="1144" y="500" font-size="13" fill="#64748b">state.md = gemeinsames Gedächtnis.</text>
+  <text x="1144" y="522" font-size="13" fill="#64748b">Keine stillen Annahmen: entscheiden</text>
+  <text x="1144" y="542" font-size="13" fill="#64748b">und die Entscheidung dokumentieren.</text>
+
+  <!-- Sidebar: Skills -->
+  <rect x="1120" y="590" width="400" height="170" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="1144" y="626" font-size="18" font-weight="800" fill="#0f172a">Skills (mattpocock)</text>
+  <rect x="1144" y="646" width="62" height="30" rx="15" fill="#dbeafe"/>
+  <text x="1175" y="666" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">tdd</text>
+  <rect x="1216" y="646" width="154" height="30" rx="15" fill="#dbeafe"/>
+  <text x="1293" y="666" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">diagnosing-bugs</text>
+  <rect x="1144" y="688" width="128" height="30" rx="15" fill="#ede9fe"/>
+  <text x="1208" y="708" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">code-review</text>
+  <text x="1144" y="744" font-size="13" fill="#64748b">Einsetzen, wenn sie passen — kein Selbstzweck.</text>
+
+  <!-- Sidebar: Stop rules -->
+  <rect x="1120" y="780" width="400" height="300" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="1144" y="816" font-size="18" font-weight="800" fill="#0f172a">Stop-Regeln</text>
+  <circle cx="1150" cy="846" r="4" fill="#dc2626"/>
+  <text x="1164" y="851" font-size="14" fill="#334155">max. 2 Review-Runden</text>
+  <circle cx="1150" cy="878" r="4" fill="#dc2626"/>
+  <text x="1164" y="883" font-size="14" fill="#334155">~90 Minuten Zeitbudget</text>
+  <circle cx="1150" cy="910" r="4" fill="#dc2626"/>
+  <text x="1164" y="915" font-size="14" fill="#334155">kein Force-Push, kein Merge ohne Approve</text>
+  <circle cx="1150" cy="942" r="4" fill="#dc2626"/>
+  <text x="1164" y="947" font-size="14" fill="#334155">keine Scope-Erweiterung</text>
+  <circle cx="1150" cy="974" r="4" fill="#dc2626"/>
+  <text x="1164" y="979" font-size="14" fill="#334155">Text nie stillschweigend abschneiden</text>
+  <circle cx="1150" cy="1006" r="4" fill="#dc2626"/>
+  <text x="1164" y="1011" font-size="14" fill="#334155">bei Blockade: Befund + Frage, dann Stop</text>
+  <text x="1144" y="1050" font-size="13" fill="#64748b">Lieber 422 als ein Meme mit fehlendem Wort.</text>
+
+  <!-- Sidebar: Artifacts -->
+  <rect x="1120" y="1100" width="400" height="268" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="1144" y="1136" font-size="18" font-weight="800" fill="#0f172a">Artefakte</text>
+  <text x="1144" y="1170" font-size="14" fill="#334155">PR im Fork</text>
+  <text x="1144" y="1192" font-size="13" fill="#64748b" class="mono">main ← feat/f3-long-captions</text>
+  <text x="1144" y="1224" font-size="14" fill="#334155" class="mono">docs/process/f3/state.md</text>
+  <text x="1144" y="1252" font-size="14" fill="#334155" class="mono">docs/process/f3/review.md</text>
+  <text x="1144" y="1280" font-size="14" fill="#334155" class="mono">docs/process/f3/evidence/</text>
+  <text x="1144" y="1308" font-size="14" fill="#334155" class="mono">joshua-feld-workflow-v1.png</text>
+  <text x="1144" y="1344" font-size="13" fill="#047857">Merge nur nach menschlichem Approve.</text>
+
+  <!-- Footer legend -->
+  <circle cx="92" cy="1422" r="5" fill="#475569"/>
+  <text x="104" y="1427" font-size="13" fill="#475569">Orchestrator</text>
+  <circle cx="206" cy="1422" r="5" fill="#2563eb"/>
+  <text x="218" y="1427" font-size="13" fill="#475569">Implementer</text>
+  <circle cx="324" cy="1422" r="5" fill="#7c3aed"/>
+  <text x="336" y="1427" font-size="13" fill="#475569">Reviewer</text>
+  <circle cx="424" cy="1422" r="5" fill="#ea580c"/>
+  <text x="436" y="1427" font-size="13" fill="#475569">Git-Workflow</text>
+  <circle cx="552" cy="1422" r="5" fill="#059669"/>
+  <text x="564" y="1427" font-size="13" fill="#475569">Mensch / Gate</text>
+  <text x="1520" y="1427" text-anchor="end" font-size="13" fill="#94a3b8">v1 · 2026-11-30 · Joshua Feld · meme-generator-kata</text>
+</svg>
+</body>
+</html>
