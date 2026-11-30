@@ -46,3 +46,26 @@ Entscheidungen:
 - Direkter Test fuer den mittleren Fit-Zweig: `"W" * 30` ist bei Startgroesse zu breit, passt aber nach Verkleinern als eine unveraenderte Zeile. Keine Produktdatei geaendert.
 Offen/Risiken: keine.
 Naechster Schritt: Review/Merge durch Orchestrator.
+
+## 2026-11-30T12:24:00+01:00 — Reviewer, Runde 1
+
+Verdikt: PASS (0 Blocker, 3 Minor). Details: `docs/process/f3/review.md`.
+Geprüft: `git diff main...HEAD` (HEAD `c57f89c`), alle fünf Checks grün,
+zusätzlich 400/415/422-Pfade und 3000 Zufallscaptions ohne Textverlust.
+
+Minor 1 (fehlender Regressionstest für „Einzelwort schrumpft“) wurde danach
+mit `f7f4d1b` geschlossen (nur Test, keine Produktänderung).
+Minor 2 (Whitespace-No-Op bei direktem `render_caption`) und Minor 3
+(422 auf sehr flachen Bildern) sind bewusst akzeptiert und im PR-Text dokumentiert.
+
+Naechster Schritt: Git-Workflow / menschliches Merge-Gate.
+
+## 2026-11-30T12:26:00+01:00 — Git-Workflow
+
+Branch: feat/f3-long-captions
+PR: https://github.com/hc-joshuafeld/meme-generator-kata/pull/1
+Push: erfolgreich nach origin
+Checks: pytest 27 passed, e2e 4 passed, ruff/format/pyright grün.
+Hinweis: Review deckt `c57f89c`; danach kamen nur `f7f4d1b` (Test) und
+`507fbb5` (Prozess-Evidenz/Bild), keine Produktänderung.
+Offen: menschliches Merge-Gate.
