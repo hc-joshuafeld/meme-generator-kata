@@ -86,6 +86,16 @@ def test_fit_caption_raises_for_a_single_word_wider_than_the_line() -> None:
         fit_caption(OVERLONG_WORD, 400, 400, font_for_size)
 
 
+def test_a_single_overlong_word_shrinks_instead_of_failing() -> None:
+    fitted = fit_caption("W" * 30, 400, 400, font_for_size)
+
+    assert fitted.lines == ("W" * 30,)
+    assert fitted.font_size < initial_font_size(400)
+    assert minimum_font_size(400) <= fitted.font_size
+    font = font_for_size(fitted.font_size)
+    assert line_width(fitted.lines[0], font, fitted.outline) <= max_line_width(400)
+
+
 def test_fit_caption_starts_at_the_initial_size_when_the_caption_fits() -> None:
     fitted = fit_caption("hi", 400, 400, font_for_size)
 

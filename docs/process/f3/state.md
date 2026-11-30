@@ -37,3 +37,12 @@ Entscheidungen:
 - Neuer Unit-Test belegt: kurze Top-Caption bleibt bei Startgroesse, lange Bottom-Caption wird kleiner. Rendering-Test prueft obere/untere Baender und die unveraenderte Mitte (kein Overlap).
 Offen/Risiken: unveraendert gegenueber Runde 1; keine Produktionsaenderung in diesem Fix.
 Naechster Schritt: Review.
+
+## 2026-11-30T12:21:59+01:00 — Implementer, Review-Nachtrag (Minor 1)
+Branch: feat/f3-long-captions
+Geaendert: tests/test_fitting.py, docs/process/f3/state.md
+Tests: `uv run pytest -q` 27 passed; `uv run ruff check .` sauber; `uv run ruff format --check .` sauber; `uv run pyright` 0 errors.
+Entscheidungen:
+- Direkter Test fuer den mittleren Fit-Zweig: `"W" * 30` ist bei Startgroesse zu breit, passt aber nach Verkleinern als eine unveraenderte Zeile. Keine Produktdatei geaendert.
+Offen/Risiken: keine.
+Naechster Schritt: Review/Merge durch Orchestrator.
