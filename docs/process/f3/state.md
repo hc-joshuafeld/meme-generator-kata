@@ -13,3 +13,16 @@ Append-only. Jeder Agent haengt seinen Eintrag an, aendert keine frueheren Eintr
 - Kontext-Pack und Rollen-Prompts angelegt.
 
 Naechster Schritt: Implementer, Runde 1 (red -> green).
+
+## 2026-11-30T12:12:57+01:00 — Implementer, Runde 1
+Branch: feat/f3-long-captions
+Geaendert: src/meme_generator/fitting.py, src/meme_generator/rendering.py, src/meme_generator/app.py, tests/test_fitting.py (neu), tests/test_rendering.py, tests/test_app.py, e2e/test_meme_page.py, docs/process/f3/state.md
+Tests: `uv run pytest` 24 passed; `uv run pytest e2e` 4 passed; `uv run ruff check .` sauber; `uv run ruff format --check .` sauber; `uv run pyright` 0 errors.
+Entscheidungen:
+- Fit in `fitting.py`: Uppercase/Whitespace-Normalisierung vor dem Greedy-Wrap; Zeilenbreite inkl. Strichbreite (`ceil(getlength)+2*outline`), Zeilenhoehe `ascent+descent+2*outline`.
+- Startgroesse `max(14,h//10)`, Untergrenze `max(14,h//30)`, Schrittweite 1 px. Blocklimit `h//4`, Zeilenlimit `int(0.9*w)`. Passt bei der Untergrenze weder Zeile noch Block, wirft `fit_caption` `CaptionTooLong`; `render_caption` ergaenzt `part` (top/bottom).
+- Top startet bei `h//10`, Bottom endet bei `h - h//10` (10 %/90 %). Das ersetzt den alten `h//40`-Rand; damit ist der Abstand zwischen den unabhaengig gefitteten Bloecken auch bei 25 % Blockhoehe sicher. Die alten Rendering-Tests wurden deshalb von Rand-/Einzeilenannahmen auf die neuen 10 %/90 %-Baender umgestellt (Ticketvorgabe: h//40 -> h//10, Begruendung hier).
+- API: `CaptionTooLong` -> 422 `caption_too_long`, Message nennt `top` bzw. `bottom`. Fehlendes Bild/Text bleibt 400/415; `MAX_TEXT_CHARS` bleibt unangetastet.
+- Testbilder werden in Tests per Pillow erzeugt; keine neuen Binaerdateien.
+Offen/Risiken: Zeilenhoehe ist eine Font-Metrik-Naeherung (ascent+descent+Strich); Pixel-Tests nutzen Toleranz. Sehr kleine Bilder (unter ca. 4 Zeilenhoehen) liefern fuer jede Caption 422, weil die Mindestschrift 14 px nicht unter das h//4-Blocklimit passt — direkte Folge der AC, nicht F3-Scope-Erweiterung.
+Naechster Schritt: Review.
