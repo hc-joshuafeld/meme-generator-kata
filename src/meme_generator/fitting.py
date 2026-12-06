@@ -19,7 +19,7 @@ class CaptionTooLong(ValueError):
     """The text does not fit even at the minimum font size."""
 
     def __init__(self, part: str = "text") -> None:
-        super().__init__(f"The {part} does not fit on the image.")
+        super().__init__(f"The {part} does not fit on the image. Shorten it or use a larger image.")
         self.part = part
 
 
@@ -46,7 +46,7 @@ def stroke_width(font_size: int) -> int:
     return max(1, font_size // 15)
 
 
-def block_height(lines: list[str], size: int) -> int:
+def _block_height(lines: list[str], size: int) -> int:
     left_top_right_bottom = _MEASURE.multiline_textbbox(
         (0, 0),
         "\n".join(lines),
@@ -58,7 +58,7 @@ def block_height(lines: list[str], size: int) -> int:
     return int(left_top_right_bottom[3] - left_top_right_bottom[1])
 
 
-def wrap(words: list[str], size: int, max_width: float) -> list[str] | None:
+def _wrap(words: list[str], size: int, max_width: float) -> list[str] | None:
     """Greedy word wrap. None if a single word is wider than a line: words are never split."""
     measure = font(size).getlength
     lines: list[str] = []
@@ -80,7 +80,7 @@ def fit_caption(text: str, width: int, height: int) -> FittedCaption:
     max_width = LINE_WIDTH_SHARE * width
     max_height = BLOCK_HEIGHT_SHARE * height
     for size in range(initial_font_size(height), min_font_size(height) - 1, -1):
-        lines = wrap(words, size, max_width)
-        if lines is not None and block_height(lines, size) <= max_height:
+        lines = _wrap(words, size, max_width)
+        if lines is not None and _block_height(lines, size) <= max_height:
             return FittedCaption(size, lines)
     raise CaptionTooLong

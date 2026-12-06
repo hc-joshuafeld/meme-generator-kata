@@ -69,11 +69,7 @@ def create_app() -> FastAPI:
         try:
             meme = render_caption(source.convert("RGB"), top, bottom)
         except CaptionTooLong as too_long:
-            return _error(
-                422,
-                "caption_too_long",
-                f"The {too_long.part} does not fit on the image. Shorten it or use a larger image.",
-            )
+            return _error(422, "caption_too_long", str(too_long))
         out = io.BytesIO()
         meme.save(out, format="JPEG", quality=90)
         return Response(out.getvalue(), media_type="image/jpeg")
