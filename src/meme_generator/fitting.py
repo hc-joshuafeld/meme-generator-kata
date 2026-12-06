@@ -1,5 +1,4 @@
-"""Caption fitting: break a text at its line breaks, wrap each line at word boundaries and
-shrink the font until it fits."""
+"""Caption fitting: break at line breaks and word boundaries, shrink the font until it fits."""
 
 from dataclasses import dataclass
 from functools import cache
@@ -60,20 +59,20 @@ def _block_height(lines: list[str], size: int) -> int:
 
 
 def _wrap(paragraphs: list[list[str]], size: int, max_width: float) -> list[str] | None:
-    """Greedy word wrap, a new line for each paragraph. None if a single word is wider than a
-    line: words are never split."""
+    """Greedy word wrap, each paragraph on new lines. None if a word is wider than a line."""
     measure = font(size).getlength
     lines: list[str] = []
     for words in paragraphs:
-        start = len(lines)
+        paragraph: list[str] = []
         for word in words:
             if measure(word) > max_width:
                 return None
-            candidate = f"{lines[-1]} {word}" if len(lines) > start else word
-            if len(lines) > start and measure(candidate) <= max_width:
-                lines[-1] = candidate
+            candidate = f"{paragraph[-1]} {word}" if paragraph else word
+            if paragraph and measure(candidate) <= max_width:
+                paragraph[-1] = candidate
             else:
-                lines.append(word)
+                paragraph.append(word)
+        lines += paragraph
     return lines
 
 
