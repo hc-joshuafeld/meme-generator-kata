@@ -45,3 +45,10 @@ Läuft auf <http://127.0.0.1:8000>. Umgebungsvariablen: `MEME_PORT`, `MEME_HOST`
 - Jeder pytest-Lauf leert zuerst sein Ausgabeverzeichnis (`--output`, Standard `test-results/`), auch `uv run pytest`. Videos deshalb immer mit `--output videos` aufnehmen, sonst löscht der nächste Testlauf sie.
 - Die Fixture `base_url` in `e2e/conftest.py` startet den Server. In Browser-Tests öffnet `page.goto("/")` deshalb diesen Server.
 - Browser-Tests und Videos haben 800 × 1000 px (`VIEWPORT` in `e2e/conftest.py`): Formular und ein quadratisches Meme passen ohne Scrollen ins Bild.
+
+## Arbeitsweise
+
+- Issues bearbeitet der Agent nur über den Skill `/work-issue <n>`: ein Issue, ein Branch `f<n>-<slug>`, ein PR gegen `main` des Forks (`hc-joshuafeld/meme-generator-kata`), nie gegen `BoP-haeger`.
+- Zwei Halte für den Menschen: nach dem Plan und nach dem Test-Commit. Offene Punkte im Issue (z. B. "etwa") entscheidet der Mensch.
+- `scripts/check.sh` führt Lint, Format, Typen und Unit-Tests aus, `scripts/check.sh --e2e` zusätzlich die E2E-Tests.
+- Der Agent merged nie und ändert weder `.claude/` noch `.github/`. Gemergt wird nur mit grüner CI, durch den Menschen.
