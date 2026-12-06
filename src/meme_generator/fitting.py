@@ -1,4 +1,5 @@
-"""Caption fitting: wrap a text at word boundaries and shrink the font until it fits."""
+"""Caption fitting: break a text at its line breaks, wrap each line at word boundaries and
+shrink the font until it fits."""
 
 from dataclasses import dataclass
 from functools import cache
@@ -58,29 +59,34 @@ def _block_height(lines: list[str], size: int) -> int:
     return int(left_top_right_bottom[3] - left_top_right_bottom[1])
 
 
-def _wrap(words: list[str], size: int, max_width: float) -> list[str] | None:
-    """Greedy word wrap. None if a single word is wider than a line: words are never split."""
+def _wrap(paragraphs: list[list[str]], size: int, max_width: float) -> list[str] | None:
+    """Greedy word wrap, a new line for each paragraph. None if a single word is wider than a
+    line: words are never split."""
     measure = font(size).getlength
     lines: list[str] = []
-    for word in words:
-        if measure(word) > max_width:
-            return None
-        candidate = f"{lines[-1]} {word}" if lines else word
-        if lines and measure(candidate) <= max_width:
-            lines[-1] = candidate
-        else:
-            lines.append(word)
+    for words in paragraphs:
+        start = len(lines)
+        for word in words:
+            if measure(word) > max_width:
+                return None
+            candidate = f"{lines[-1]} {word}" if len(lines) > start else word
+            if len(lines) > start and measure(candidate) <= max_width:
+                lines[-1] = candidate
+            else:
+                lines.append(word)
     return lines
 
 
 def fit_caption(text: str, width: int, height: int) -> FittedCaption:
     """Largest font size from about 1/10 of the height down to about 1/30 at which the text,
-    wrapped to 90 % of the width, is at most a quarter of the height high."""
-    words = text.upper().split()
+    wrapped to 90 % of the width, is at most a quarter of the height high.
+
+    Each `\\n` starts a new line; empty lines are dropped."""
+    paragraphs = [words for line in text.upper().split("\n") if (words := line.split())]
     max_width = LINE_WIDTH_SHARE * width
     max_height = BLOCK_HEIGHT_SHARE * height
     for size in range(initial_font_size(height), min_font_size(height) - 1, -1):
-        lines = _wrap(words, size, max_width)
+        lines = _wrap(paragraphs, size, max_width)
         if lines is not None and _block_height(lines, size) <= max_height:
             return FittedCaption(size, lines)
     raise CaptionTooLong
