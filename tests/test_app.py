@@ -48,3 +48,30 @@ def docs_off_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[httpx.Client]:
 def test_docs_can_be_disabled(docs_off_client: httpx.Client) -> None:
     assert docs_off_client.get("/docs").status_code == 404
     assert docs_off_client.get("/openapi.json").status_code == 404
+
+
+def square_jpeg_bytes(side: int) -> bytes:
+    out = io.BytesIO()
+    Image.new("RGB", (side, side), "teal").save(out, format="JPEG")
+    return out.getvalue()
+
+
+TOO_LONG = "A" * 60
+
+
+@pytest.mark.parametrize(
+    ("data", "part"),
+    [
+        ({"top_text": TOO_LONG}, "top text"),
+        ({"bottom_text": TOO_LONG}, "bottom text"),
+        ({"top_text": "hello", "bottom_text": TOO_LONG}, "bottom text"),
+        ({"top_text": TOO_LONG, "bottom_text": TOO_LONG}, "top text"),
+    ],
+)
+def test_caption_too_long_is_422(client: httpx.Client, data: dict[str, str], part: str) -> None:
+    response = client.post("/memes", files={"image": ("a.jpg", square_jpeg_bytes(400))}, data=data)
+    assert response.status_code == 422
+    assert response.json() == {
+        "error": "caption_too_long",
+        "message": f"The {part} does not fit on the image. Shorten it or use a larger image.",
+    }

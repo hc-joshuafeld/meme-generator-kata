@@ -1,52 +1,67 @@
 """Rendering: draw the Caption on one frame."""
 
-from functools import cache
-from pathlib import Path
+from PIL import Image, ImageDraw
 
-from PIL import Image, ImageDraw, ImageFont
+from meme_generator.fitting import (
+    FONT_PATH,
+    LINE_SPACING,
+    CaptionTooLong,
+    FittedCaption,
+    fit_caption,
+    font,
+    initial_font_size,
+    stroke_width,
+)
 
-from meme_generator.fitting import initial_font_size, stroke_width
+__all__ = ["FONT_PATH", "load_font", "render_caption"]
 
-FONT_PATH = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Anton-Regular.ttf"
 FILL = "white"
 OUTLINE = "black"
 
 
-@cache
-def _font(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FONT_PATH, size)
-
-
 def load_font() -> None:
     """Fail at startup, not on the first request, if the font is missing."""
-    _font(initial_font_size(1000))
+    font(initial_font_size(1000))
+
+
+def _fit(text: str, part: str, width: int, height: int) -> FittedCaption:
+    try:
+        return fit_caption(text, width, height)
+    except CaptionTooLong:
+        raise CaptionTooLong(part) from None
 
 
 def render_caption(
     frame: Image.Image, top_text: str | None, bottom_text: str | None
 ) -> Image.Image:
-    """Return a copy of `frame` with the Caption drawn in Meme style."""
-    meme = frame.copy()
-    width, height = meme.size
-    size = initial_font_size(height)
-    font = _font(size)
-    margin = max(4, height // 40)
-    draw = ImageDraw.Draw(meme)
-    outline = stroke_width(size)
+    """Return a copy of `frame` with the Caption drawn in Meme style.
 
-    def write(xy: tuple[float, float], text: str, anchor: str) -> None:
-        draw.text(
+    Top text and Bottom text are fitted independently. Raises CaptionTooLong, naming the
+    first part that does not fit, before anything is drawn.
+    """
+    width, height = frame.size
+    top = _fit(top_text, "top text", width, height) if top_text else None
+    bottom = _fit(bottom_text, "bottom text", width, height) if bottom_text else None
+
+    meme = frame.copy()
+    draw = ImageDraw.Draw(meme)
+    margin = max(4, height // 40)
+
+    def write(xy: tuple[float, float], caption: FittedCaption, anchor: str) -> None:
+        draw.multiline_text(
             xy,
-            text.upper(),
+            "\n".join(caption.lines),
             anchor=anchor,
-            font=font,
+            font=font(caption.size),
             fill=FILL,
-            stroke_width=outline,
+            spacing=LINE_SPACING,
+            align="center",
+            stroke_width=stroke_width(caption.size),
             stroke_fill=OUTLINE,
         )
 
-    if top_text:
-        write((width / 2, margin), top_text, "ma")
-    if bottom_text:
-        write((width / 2, height - margin), bottom_text, "md")
+    if top:
+        write((width / 2, margin), top, "ma")
+    if bottom:
+        write((width / 2, height - margin), bottom, "md")
     return meme
