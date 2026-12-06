@@ -2,6 +2,7 @@
 
 from PIL import Image, ImageDraw
 
+from meme_generator.captions import prepare_caption
 from meme_generator.fitting import (
     FONT_PATH,
     LINE_SPACING,
@@ -24,7 +25,11 @@ def load_font() -> None:
     font(initial_font_size(1000))
 
 
-def _fit(text: str, part: str, width: int, height: int) -> FittedCaption:
+def _fit(text: str, part: str, width: int, height: int) -> FittedCaption | None:
+    """None if nothing is left of the text after normalizing."""
+    text = prepare_caption(text, part)
+    if not text:
+        return None
     try:
         return fit_caption(text, width, height)
     except CaptionTooLong:
@@ -36,8 +41,9 @@ def render_caption(
 ) -> Image.Image:
     """Return a copy of `frame` with the Caption drawn in Meme style.
 
-    Top text and Bottom text are fitted independently. Raises CaptionTooLong, naming the
-    first part that does not fit, before anything is drawn.
+    Top text and Bottom text are checked and fitted independently, Top text first. Raises
+    CaptionRejected for the first rule a part breaks, or CaptionTooLong if it does not fit,
+    before anything is drawn.
     """
     width, height = frame.size
     top = _fit(top_text, "top text", width, height) if top_text else None

@@ -1,4 +1,4 @@
-"""Input limits. So far only MULTIPART_SPOOL_BYTES is applied; the others are not enforced."""
+"""Input limits. So far only MULTIPART_SPOOL_BYTES and MAX_TEXT_CHARS are applied."""
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_SOURCE_PIXELS = 25_000_000

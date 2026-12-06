@@ -72,3 +72,19 @@ def test_60_char_word_on_800x600_fits_unbroken() -> None:
     assert fit.lines == [WORD_60]
     assert 20 <= fit.size < 60
     assert line_width(WORD_60, fit.size) <= 0.9 * 800
+
+
+def test_line_break_forces_new_line() -> None:
+    # "HELLO WORLD" fits on one line at 40 px; the line break still splits it.
+    assert fit_caption("hello world", 400, 400).lines == ["HELLO WORLD"]
+    assert fit_caption("hello\nworld", 400, 400).lines == ["HELLO", "WORLD"]
+
+
+def test_long_lines_still_wrap_after_line_break() -> None:
+    fit = fit_caption(f"top\n{TEXT_150}", 400, 400)
+    assert fit.lines[0] == "TOP"
+    assert " ".join(fit.lines[1:]) == TEXT_150.upper()
+
+
+def test_empty_lines_are_dropped() -> None:
+    assert fit_caption("hello\n\n   \nworld\n", 400, 400).lines == ["HELLO", "WORLD"]
