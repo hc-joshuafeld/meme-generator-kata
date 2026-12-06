@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 from PIL import Image, UnidentifiedImageError
 from starlette.formparsers import MultiPartParser
 
+from meme_generator.captions import CaptionRejected
 from meme_generator.fitting import CaptionTooLong
 from meme_generator.limits import MULTIPART_SPOOL_BYTES
 from meme_generator.rendering import load_font, render_caption
@@ -68,6 +69,8 @@ def create_app() -> FastAPI:
             return _error(415, "unsupported_image", "Only JPEG is supported so far.")
         try:
             meme = render_caption(source.convert("RGB"), top, bottom)
+        except CaptionRejected as rejected:
+            return _error(rejected.status, rejected.code, rejected.message)
         except CaptionTooLong as too_long:
             return _error(422, "caption_too_long", str(too_long))
         out = io.BytesIO()
