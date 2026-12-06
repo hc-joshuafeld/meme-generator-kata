@@ -49,6 +49,7 @@ Läuft auf <http://127.0.0.1:8000>. Umgebungsvariablen: `MEME_PORT`, `MEME_HOST`
 ## Arbeitsweise
 
 - Issues bearbeitet der Agent nur über den Skill `/work-issue <n>`: ein Issue, ein Branch `f<n>-<slug>`, ein PR gegen `main` des Forks (`hc-joshuafeld/meme-generator-kata`), nie gegen `BoP-haeger`.
-- Zwei Halte für den Menschen: nach dem Plan und nach dem Test-Commit. Offene Punkte im Issue (z. B. "etwa") entscheidet der Mensch.
+- Ein Halt für den Menschen: der Draft-PR mit Annahmen und rotem Test-Commit. Zusätzlich nach dem Plan, wenn ein offener Punkt eine neue Abhängigkeit, API-Verhalten außerhalb des Issues, Sicherheit oder etwas schwer Umkehrbares betrifft.
+- Offene Punkte im Issue (z. B. "etwa") regeln die bestätigten Einträge in `docs/decisions.md`. Was dort nicht steht, nimmt der Agent begründet an und legt es im PR als Annahme vor. Bestätigt und in `docs/decisions.md` eingetragen werden Entscheidungen nur vom Menschen.
 - `scripts/check.sh` führt Lint, Format, Typen und Unit-Tests aus, `scripts/check.sh --e2e` zusätzlich die E2E-Tests.
 - Der Agent merged nie und ändert weder `.claude/` noch `.github/`. Gemergt wird nur mit grüner CI, durch den Menschen.
