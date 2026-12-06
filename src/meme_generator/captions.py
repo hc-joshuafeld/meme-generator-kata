@@ -37,6 +37,13 @@ def _drawable(char: str) -> bool:
     return all(ord(c) in code_points for c in char + char.upper())
 
 
+def _readable(char: str) -> str:
+    """The character itself, or U+XXXX if it is invisible on its own (format, mark, space)."""
+    if unicodedata.category(char)[0] in "CMZ":
+        return f"U+{ord(char):04X}"
+    return char
+
+
 def prepare_caption(text: str, part: str) -> str:
     """Return `text` normalized, or raise CaptionRejected for the first rule it breaks.
 
@@ -63,9 +70,10 @@ def prepare_caption(text: str, part: str) -> str:
 
     missing = dict.fromkeys(c for c in text if c != "\n" and not _drawable(c))
     if missing:
+        names = " ".join(map(_readable, missing))
         raise CaptionRejected(
             422,
             "unsupported_characters",
-            f"The {part} contains characters the font cannot draw: {' '.join(missing)}",
+            f"The {part} contains characters the font cannot draw: {names}",
         )
     return text

@@ -25,8 +25,11 @@ def load_font() -> None:
     font(initial_font_size(1000))
 
 
-def _fit(text: str, part: str, width: int, height: int) -> FittedCaption:
+def _fit(text: str, part: str, width: int, height: int) -> FittedCaption | None:
+    """None if nothing is left of the text after normalizing."""
     text = prepare_caption(text, part)
+    if not text:
+        return None
     try:
         return fit_caption(text, width, height)
     except CaptionTooLong:

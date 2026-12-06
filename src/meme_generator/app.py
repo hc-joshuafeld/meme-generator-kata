@@ -56,9 +56,11 @@ def create_app() -> FastAPI:
         top_text: Annotated[str | None, Form()] = None,
         bottom_text: Annotated[str | None, Form()] = None,
     ) -> Response:
-        top = (top_text or "").strip()
-        bottom = (bottom_text or "").strip()
-        if not top and not bottom:
+        # Only to detect a missing Caption: the rules in render_caption see the raw texts, so a
+        # control character at either end is rejected, not stripped.
+        top = top_text or ""
+        bottom = bottom_text or ""
+        if not top.strip() and not bottom.strip():
             return _error(400, "caption_missing", "Provide top_text, bottom_text or both.")
         try:
             source = Image.open(io.BytesIO(image.file.read()))

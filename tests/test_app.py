@@ -104,6 +104,15 @@ def test_unsupported_characters_is_422(client: httpx.Client, field: str, part: s
     }
 
 
+def test_invisible_unsupported_characters_are_named_by_code_point(client: httpx.Client) -> None:
+    # Right-to-left override and a combining mark Anton lacks would be unreadable as is.
+    response = post_texts(client, {"top_text": "ok \u202e x\u20dd 😀"})
+    assert response.status_code == 422
+    assert response.json()["message"] == (
+        "The top text contains characters the font cannot draw: U+202E U+20DD 😀"
+    )
+
+
 def test_supported_special_characters_are_accepted(client: httpx.Client) -> None:
     response = post_texts(client, {"top_text": "ä ö ü ß é € … –", "bottom_text": "Äpfel – 5 €"})
     assert response.status_code == 200
@@ -123,6 +132,21 @@ def test_control_characters_are_400(
         "error": "control_characters",
         "message": f"The {part} contains control characters. Only line breaks are allowed.",
     }
+
+
+@pytest.mark.parametrize("text", ["\thello", "hello\x0b", "\x1fhi", "hi\x85", "\t"])
+@pytest.mark.parametrize(
+    ("field", "part"), [("top_text", "top text"), ("bottom_text", "bottom text")]
+)
+def test_control_characters_at_the_ends_are_400(
+    client: httpx.Client, text: str, field: str, part: str
+) -> None:
+    # A control character must be rejected, not trimmed away with the surrounding whitespace.
+    other = "bottom_text" if field == "top_text" else "top_text"
+    response = post_texts(client, {field: text, other: "ok"})
+    assert response.status_code == 400
+    assert response.json()["error"] == "control_characters"
+    assert response.json()["message"].startswith(f"The {part} ")
 
 
 @pytest.mark.parametrize("line_break", ["\n", "\r\n", "\r"])
