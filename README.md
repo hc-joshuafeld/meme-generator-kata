@@ -11,6 +11,8 @@ Der Dienst ist über einen ersten Stand nie hinausgekommen. Was er heute kann, s
 - Seite unter `/`: JPEG hochladen, Top text, Bottom text oder beides eingeben, „Create meme“. Die Seite zeigt das Meme oder die Fehlermeldung der API.
 - API: `POST /memes` mit `multipart/form-data` (`image`, `top_text`, `bottom_text`), Antwort ist das Meme als JPEG. Swagger UI unter `/docs`.
 - Fehler kommen als JSON `{"error": "…", "message": "…"}`: ohne Text 400, Bild kein JPEG oder nicht lesbar 415, Caption passt nicht aufs Bild 422 (`caption_too_long`).
+- Regeln je Text: Steuerzeichen außer dem Zeilenumbruch 400 (`control_characters`), mehr als 200 Zeichen 400 (`too_many_characters`, gezählt nach dem Entfernen überflüssiger Leerzeichen und vor der Umwandlung in Großbuchstaben), Zeichen, die Anton nicht hat, z. B. Emoji, 422 (`unsupported_characters`, die Meldung nennt sie). Gemeldet wird nur der erste Fehler, Top text vor Bottom text.
+- Ein Zeilenumbruch (`\n`, auf der Seite mit Enter) erzwingt einen Umbruch im Meme; leere Zeilen fallen weg.
 - Top text steht am oberen, Bottom text am unteren Rand, je für sich eingepasst: Umbruch an Wortgrenzen bei 90 % der Bildbreite, Schrift ab 1/10 der Bildhöhe, kleiner bis der Textblock höchstens 1/4 der Bildhöhe hoch ist, Untergrenze 1/30 der Bildhöhe, mindestens 14 px.
 
 ## Aufsetzen

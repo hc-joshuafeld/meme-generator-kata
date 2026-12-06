@@ -1,6 +1,6 @@
 # Meme Generator
 
-Web-App, die eine Caption (Top text, Bottom text) im Meme-Stil auf ein hochgeladenes Bild schreibt. Python 3.13, FastAPI, Pillow, verwaltet mit uv. Alle Befehle laufen in diesem Ordner. Offene Anforderungen F1–F10 stehen als [Issues](https://github.com/BoP-haeger/meme-generator-kata/issues) in `BoP-haeger/meme-generator-kata`, Issue-Nummer = F-Nummer. Lesen auch aus einem Fork: `gh issue view <n> -R BoP-haeger/meme-generator-kata`.
+Web-App, die eine Caption (Top text, Bottom text) im Meme-Stil auf ein hochgeladenes Bild schreibt. Python 3.13, FastAPI, Pillow, fontTools, verwaltet mit uv. Alle Befehle laufen in diesem Ordner. Offene Anforderungen F1–F10 stehen als [Issues](https://github.com/BoP-haeger/meme-generator-kata/issues) in `BoP-haeger/meme-generator-kata`, Issue-Nummer = F-Nummer. Lesen auch aus einem Fork: `gh issue view <n> -R BoP-haeger/meme-generator-kata`.
 
 ## Aufbau
 
@@ -9,8 +9,9 @@ Web-App, die eine Caption (Top text, Bottom text) im Meme-Stil auf ein hochgelad
 | `src/meme_generator/app.py` | FastAPI-App: `GET /` (Seite), `POST /memes`, `GET /health` |
 | `src/meme_generator/index.html` | Die Seite: eine Datei mit HTML, CSS und JavaScript, ohne Build-Schritt |
 | `src/meme_generator/rendering.py` | Zeichnet die Caption auf das Bild |
-| `src/meme_generator/fitting.py` | Umbruch an Wortgrenzen, Schriftgröße, Randbreite, Font |
-| `src/meme_generator/limits.py` | Grenzwerte; angewendet wird bisher nur `MULTIPART_SPOOL_BYTES` |
+| `src/meme_generator/captions.py` | Regeln für einen Text: Zeilenenden, Leerzeichen, Steuerzeichen, Länge, Glyphen (über fontTools) |
+| `src/meme_generator/fitting.py` | Umbruch an `\n` und Wortgrenzen, Schriftgröße, Randbreite, Font |
+| `src/meme_generator/limits.py` | Grenzwerte; angewendet werden bisher nur `MULTIPART_SPOOL_BYTES` und `MAX_TEXT_CHARS` |
 | `src/meme_generator/logs.py` | Logger, bisher unbenutzt |
 | `assets/fonts/` | Font Anton und seine Lizenz |
 | `tests/` | Unit-Tests, ohne Server und Browser |
